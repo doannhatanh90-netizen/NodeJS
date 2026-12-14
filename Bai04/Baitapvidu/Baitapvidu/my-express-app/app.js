@@ -1,0 +1,12 @@
+const express = require('express');
+const app = express();
+const path = require('path');
+app.use(require('body-parser').urlencoded({extended:false}));
+app.use(express.static(path.join(__dirname,'public')));
+app.set('views',path.join(__dirname,'views'));
+app.set('view engine','pug');
+app.get('/',(req,res)=>res.redirect('/calculator'));
+app.use('/calculator',require('./controllers/calculatorController'));
+app.use((req,res)=>res.status(404).send('Không tìm thấy trang'));
+app.use((err,req,res,next)=>res.status(500).send('Internal Server Error'));
+app.listen(3000, () => console.log('Server: http://localhost:3000'));

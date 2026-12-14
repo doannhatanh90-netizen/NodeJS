@@ -1,0 +1,25 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Máy tính MVC
+    link(rel="stylesheet" href="/styles.css")
+  body
+    main
+      small NODEJS • BÀI 04
+      h1 Máy tính MVC
+      p Đoàn Mai Nhật Anh
+      form(method="post" action="/calculator/calculate")
+        label(for="num1") Số thứ nhất
+        input#num1(type="number" step="any" name="num1" value=num1 required)
+        label(for="num2") Số thứ hai
+        input#num2(type="number" step="any" name="num2" value=num2 required)
+        .buttons
+          each op in [['add','+'],['subtract','−'],['multiply','×'],['divide','÷']]
+            button(type="submit" name="operation" value=op[0])= op[1]
+      if result !== undefined
+        .result Kết quả: #{result}
+      if error
+        .error= error
+      footer Express • Model – View – Controller
