@@ -1,0 +1,41 @@
+doctype html
+html(lang='vi')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title Bt04 | Tính điểm học tập
+    link(rel='stylesheet' href='/style.css')
+  body
+    header
+      span EXPRESS / PUG · BT04
+      a(href='/') Trang chủ
+    main
+      section.hero
+        p.tag STUDENT LAB · 01
+        h1 Tính điểm học tập
+        p Đoàn Mai Nhật Anh — NodeJS / Bai04 / Bt04
+      section.panel
+        h2 Nhập thông tin sinh viên
+        if error
+          p.error(role='alert')= error
+        form(action='/calculate' method='post')
+          label(for='name') Họ và tên
+          input#name(name='name' required maxlength='100' value=values.name || '' placeholder='Nhập họ và tên')
+          .scores
+            each field in [{id:'regular',label:'Thường xuyên · 20%'},{id:'midterm',label:'Giữa kỳ · 30%'},{id:'final',label:'Cuối kỳ · 50%'}]
+              div
+                label(for=field.id)= field.label
+                input(id=field.id name=field.id type='number' min='0' max='10' step='any' required value=values[field.id] || '' placeholder='0–10')
+          button(type='submit') Tính điểm trung bình
+        if result
+          section.result
+            h2 Kết quả học tập
+            p= result.name
+            strong= result.average + ' / 10'
+            p Xếp loại: #{result.rank}
+            a(href='/') Tính lại
+      section.panel
+        h2 Công thức và xếp loại
+        p ĐTB = TX × 20% + GK × 30% + CK × 50%
+        p Xuất sắc ≥ 9 · Giỏi ≥ 8 · Khá ≥ 6,5 · Trung bình ≥ 5 · Yếu dưới 5. Xếp loại theo điểm đã làm tròn 2 chữ số.
+    footer Đoàn Mai Nhật Anh · Phiên bản 1.0
