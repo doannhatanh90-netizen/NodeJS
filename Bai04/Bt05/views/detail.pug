@@ -1,0 +1,11 @@
+extends layout
+block content
+  article
+    h2= book.name
+    p Mã: #{book.id}
+    p Tác giả: #{book.author}
+    p Thể loại: #{book.category}
+    p Năm xuất bản: #{book.year}
+    p Số lượng: #{book.quantity}
+    a(href='/books/'+book.id+'/edit') Sửa sách
+    a(href='/books') Quay lại

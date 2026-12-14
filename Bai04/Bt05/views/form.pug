@@ -1,0 +1,9 @@
+extends layout
+block content
+  h2= editing?'Sửa sách':'Thêm sách'
+  form.editor(method='post' action=editing?'/books/'+book.id+'/edit':'/books/add')
+    each f in [{key:'name',label:'Tên sách'},{key:'author',label:'Tác giả'},{key:'category',label:'Thể loại'},{key:'year',label:'Năm xuất bản'},{key:'quantity',label:'Số lượng'}]
+      label(for=f.key)= f.label
+      input(id=f.key name=f.key value=book[f.key] required type=['year','quantity'].includes(f.key)?'number':'text')
+    button Lưu sách
+    a(href='/books') Hủy

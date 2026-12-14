@@ -1,0 +1,1 @@
+const r=require('express').Router(),c=require('../controllers/books');r.get('/',c.list);r.get('/add',c.form);r.post('/add',c.add);r.get('/:id/edit',c.form);r.post('/:id/edit',c.update);r.post('/:id/delete',c.remove);r.get('/:id',c.detail);module.exports=r;

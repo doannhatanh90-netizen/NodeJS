@@ -1,0 +1,20 @@
+extends layout
+block content
+  h2 Danh sách sách
+  form(action='/books' method='get')
+    input(name='search' value=q placeholder='Tên, tác giả, thể loại hoặc mã sách')
+    button Tìm kiếm
+  p Kết quả: #{books.length} quyển
+  if !books.length
+    p Không tìm thấy sách phù hợp.
+  .grid
+    each b in books
+      article
+        small Mã sách #{b.id} · #{b.category}
+        h3= b.name
+        p= b.author
+        p Năm #{b.year} · Số lượng #{b.quantity}
+        a(href='/books/'+b.id) Chi tiết
+        a(href='/books/'+b.id+'/edit') Sửa
+        form(action='/books/'+b.id+'/delete' method='post' onsubmit='return confirm("Xóa sách này?")')
+          button.danger Xóa
